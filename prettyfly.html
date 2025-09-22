@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pretty Fly | 位置情報×AIで、街の体験をもっとスマートに</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+        }
+        
+        body {
+            background-color: #f9f9f9;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        /* ナビゲーションバー */
+        .navbar {
+            background-color: #fff;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 80px;
+        }
+        
+        .logo {
+            height: 60px;
+        }
+        
+        .nav-links {
+            display: flex;
+        }
+        
+        .nav-links a {
+            color: #333;
+            text-decoration: none;
+            padding: 10px 15px;
+            margin: 0 5px;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-links a:hover {
+            background-color: #f0f0f0;
+        }
+        
+        /* メインコンテンツ */
+        main {
+            margin-top: 80px; /* ナビゲーションバーの高さ分 */
+        }
+        
+        section {
+            padding: 80px 0;
+        }
+        
+        .hero {
+            background-color: #e8f4fc;
+            text-align: center;
+            padding: 120px 0;
+        }
+        
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            color: #2c3e50;
+        }
+        
+        .hero p {
+            font-size: 1.5rem;
+            max-width: 800px;
+            margin: 0 auto 30px;
+            color: #34495e;
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: #3498db;
+            color: white;
+            padding: 12px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+        
+        .btn:hover {
+            background-color: #2980b9;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: #2c3e50;
+            margin-bottom: 15px;
+        }
+        
+        .section-title p {
+            color: #7f8c8d;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        .mission-vision, .projects, .achievements, .participate, .contact {
+            background-color: white;
+            padding: 80px 0;
+        }
+        
+        .mission-vision:nth-child(odd), .projects:nth-child(odd), .achievements:nth-child(odd), .participate:nth-child(odd) {
+            background-color: #f9f9f9;
+        }
+        
+        .content-wrapper {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        
+        .text-content {
+            flex: 1;
+            min-width: 300px;
+            padding: 20px;
+        }
+        
+        .image-content {
+            flex: 1;
+            min-width: 300px;
+            padding: 20px;
+            text-align: center;
+        }
+        
+        .image-content img {
+            max-width: 100%;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .card {
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            padding: 30px;
+            margin: 20px 0;
+            transition: all 0.3s ease;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+        
+        /* フッター */
+        footer {
+            background-color: #2c3e50;
+            color: white;
+            padding: 50px 0;
+        }
+        
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+        
+        .footer-logo {
+            flex: 1;
+            min-width: 300px;
+            margin-bottom: 20px;
+        }
+        
+        .footer-logo img {
+            height: 60px;
+            margin-bottom: 15px;
+        }
+        
+        .footer-links {
+            flex: 1;
+            min-width: 300px;
+            margin-bottom: 20px;
+        }
+        
+        .footer-links h3 {
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+        }
+        
+        .footer-links ul {
+            list-style: none;
+        }
+        
+        .footer-links ul li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-links ul li a {
+            color: #ecf0f1;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        
+        .footer-links ul li a:hover {
+            color: #3498db;
+        }
+        
+        .social-links {
+            margin-top: 20px;
+        }
+        
+        .social-links a {
+            color: white;
+            margin-right: 15px;
+            font-size: 1.5rem;
+            transition: all 0.3s ease;
+        }
+        
+        .social-links a:hover {
+            color: #3498db;
+        }
+        
+        .copyright {
+            text-align: center;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+        
+        /* レスポンシブデザイン */
+        @media (max-width: 768px) {
+            .nav-container {
+                flex-direction: column;
+                height: auto;
+                padding: 20px 0;
+            }
+            
+            .logo {
+                margin-bottom: 20px;
+            }
+            
+            .nav-links {
+                flex-direction: column;
+                width: 100%;
+            }
+            
+            .nav-links a {
+                text-align: center;
+                margin: 5px 0;
+            }
+            
+            main {
+                margin-top: 180px;
+            }
+            
+            .hero {
+                padding: 80px 0;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .hero p {
+                font-size: 1.2rem;
+            }
+            
+            .section-title h2 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- ナビゲーションバー -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <img src="prettyfly.JPG" alt="Pretty Fly Logo" class="logo">
+            <div class="nav-links">
+                <a href="#top">トップ</a>
+                <a href="#mission">ミッション・ビジョン</a>
+                <a href="#projects">プロジェクト紹介</a>
+                <a href="#achievements">活動実績</a>
+                <a href="#participate">参加・協力</a>
+                <a href="#contact">お問い合わせ</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- メインコンテンツ -->
+    <main>
+        <!-- トップセクション -->
+        <section id="top" class="hero">
+            <div class="container">
+                <h1>Pretty Fly</h1>
+                <p>位置情報×AIで、街の体験をもっとスマートに</p>
+                <a href="#projects" class="btn">サービスを見る</a>
+            </div>
+        </section>
+
+        <!-- ミッション・ビジョン -->
+        <section id="mission" class="mission-vision">
+            <div class="container">
+                <div class="section-title">
+                    <h2>ミッション・ビジョン</h2>
+                    <p>私たちの目指す未来と目的</p>
+                </div>
+                <div class="content-wrapper">
+                    <div class="text-content">
+                        <h3>団体の目的</h3>
+                        <p>口コミやレビューの課題を解決して、利用者が直感的に店舗や観光スポットを選べる未来をつくる</p>
+                        <h3>将来像</h3>
+                        <p>作業カフェから始め、観光・外食・旅行体験全体に広げる</p>
+                        <h3>名前の由来</h3>
+                        <p>学生団体「Pretty Fly」は、英語スラングの「かなりイケてる」というニュアンスと、The Offspringの楽曲「Pretty Fly (for a White Guy)」に込められた自嘲的ユーモアから着想を得た名前です。私たちがこの名に込めたのは、「未熟でも背伸びして成長し、期待を良い意味で超える」という団体のスタンスであり、ユーモアを忘れず、高品質なアウトプットを徹底的に追求する精神です。限られた条件でも知恵と工夫で価値を最大化し、学生らしさとプロ意識の両立を目指す姿勢を、この名前が象徴しています。</p>
+                    </div>
+                    <div class="image-content">
+                        <img src="https://via.placeholder.com/500x300" alt="ミッションイメージ">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- プロジェクト紹介 -->
+        <section id="projects" class="projects">
+            <div class="container">
+                <div class="section-title">
+                    <h2>プロジェクト紹介</h2>
+                    <p>私たちが取り組んでいるプロジェクト</p>
+                </div>
+                <div class="content-wrapper">
+                    <div class="image-content">
+                        <img src="https://via.placeholder.com/500x300" alt="プロジェクト画像">
+                    </div>
+                    <div class="text-content">
+                        <h3>サービス紹介</h3>
+                        <p>地図型UIとAIによる口コミ要約で、ユーザーが求める情報に素早くアクセスできるサービスを開発しています。</p>
+                        <p>デモ画面やスクリーンショットは随時更新していきます。</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 活動実績 -->
+        <section id="achievements" class="achievements">
+            <div class="container">
+                <div class="section-title">
+                    <h2>活動実績</h2>
+                    <p>これまでの取り組みと成果</p>
+                </div>
+                <div class="content-wrapper">
+                    <div class="text-content">
+                        <div class="card">
+                            <h3>プロジェクトフェア出展</h3>
+                            <p>大学のプロジェクトフェアに出展し、多くの方々からフィードバックをいただきました。</p>
+                        </div>
+                        <div class="card">
+                            <h3>インタビュー調査</h3>
+                            <p>実際のユーザーを対象にインタビュー調査を実施し、口コミの課題や利用者が求める"0次データ"の重要性について理解を深めました。</p>
+                        </div>
+                    </div>
+                    <div class="image-content">
+                        <img src="https://via.placeholder.com/500x300" alt="活動の様子">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 参加・協力の呼びかけ -->
+        <section id="participate" class="participate">
+            <div class="container">
+                <div class="section-title">
+                    <h2>参加・協力の呼びかけ</h2>
+                    <p>一緒に未来を創りましょう</p>
+                </div>
+                <div class="content-wrapper">
+                    <div class="image-content">
+                        <img src="https://via.placeholder.com/500x300" alt="参加イメージ">
+                    </div>
+                    <div class="text-content">
+                        <h3>テストユーザーの募集</h3>
+                        <p>私たちは現在、サービスのテストユーザーを募集しています。ご興味のある方は下記のお問い合わせフォームからご連絡ください。</p>
+                        <a href="#contact" class="btn">参加する</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- お問い合わせ -->
+        <section id="contact" class="contact">
+            <div class="container">
+                <div class="section-title">
+                    <h2>お問い合わせ</h2>
+                    <p>ご質問やご相談はこちらから</p>
+                </div>
+                <div class="content-wrapper">
+                    <div class="text-content">
+                        <h3>SNS</h3>
+                        <p>Instagram: <a href="https://www.instagram.com/tokoroha?igsh=MTlycWRwY3VwdnBncw==" target="_blank">@tokoroha</a></p>
+                        <div class="social-links">
+                            <a href="https://www.instagram.com/tokoroha?igsh=MTlycWRwY3VwdnBncw==" target="_blank">
+                                <i class="fab fa-instagram"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- フッター -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <img src="prettyfly.JPG" alt="Pretty Fly Logo" class="logo">
+                    <p>位置情報×AIで、街の体験をもっとスマートに</p>
+                </div>
+                <div class="footer-links">
+                    <h3>リンク</h3>
+                    <ul>
+                        <li><a href="#top">トップ</a></li>
+                        <li><a href="#mission">ミッション・ビジョン</a></li>
+                        <li><a href="#projects">プロジェクト紹介</a></li>
+                        <li><a href="#achievements">活動実績</a></li>
+                        <li><a href="#participate">参加・協力</a></li>
+                        <li><a href="#contact">お問い合わせ</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2025 Pretty Fly. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Font Awesome for social media icons -->
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+</body>
+</html>
